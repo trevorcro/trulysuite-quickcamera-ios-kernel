@@ -1,0 +1,61 @@
+name: truly_suite_quick_camera
+description: "Camera by Truly Suite: one round button, no models, no internet."
+publish_to: 'none'
+
+version: 0.1.0+1
+
+environment:
+  sdk: ">=3.4.0 <4.0.0"
+  flutter: ">=3.22.0"
+
+# NO MODELS (the user asked, 2026-12-27): never truly_camera,
+# truly_camera_home, truly_photos, truly_face_filters or a transcriber that
+# carries one (Whisper). truly_device_transcriber carries none: it asks the
+# phone's own.
+# Android and iPhone only: the ring camera is phones only.
+dependencies:
+  flutter:
+    sdk: flutter
+  # The whole camera, its circles and their viewer.
+  truly_ring_camera:
+    path: ../packages/truly_ring_camera
+  truly_ui:
+    path: ../packages/truly_ui
+  truly_permissions:
+    path: ../packages/truly_permissions
+  # Saving to the phone's photos (saveToGallery).
+  truly_media:
+    path: ../packages/truly_media
+  truly_ffmpeg:
+    path: ../packages/truly_ffmpeg
+  # A video in the circles opens in the simple editor (the user, 2026-12-27);
+  # its captions are written down by the phone's own transcriber.
+  truly_video_editor_minimal:
+    path: ../packages/truly_video_editor_minimal
+  truly_device_transcriber:
+    path: ../packages/truly_device_transcriber
+  share_plus: 13.3.1
+  shared_preferences: ^2.5.5
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^4.0.0
+  # The launcher icons (branding/truly-suite-icons/make_icons.js draws them).
+  flutter_launcher_icons: ^0.14.4
+
+# Drawn by branding/truly-suite-icons/make_icons.js into assets/icon; then
+# run `dart run flutter_launcher_icons`.
+flutter_launcher_icons:
+  image_path: "assets/icon/app_icon.png"
+  android: true
+  adaptive_icon_background: "assets/icon/app_icon_background.png"
+  adaptive_icon_foreground: "assets/icon/app_icon_foreground.png"
+  adaptive_icon_foreground_inset: 0
+  min_sdk_android: 24
+  ios: true
+  image_path_ios: "assets/icon/app_icon_ios.png"
+  remove_alpha_ios: true
+
+flutter:
+  uses-material-design: true
