@@ -21,6 +21,9 @@ dependencies:
     path: ../packages/truly_ring_camera
   truly_ui:
     path: ../packages/truly_ui
+  # Whether a newer version is on trulysuite.com.
+  truly_app_update:
+    path: ../packages/truly_app_update
   truly_permissions:
     path: ../packages/truly_permissions
   # Saving to the phone's photos (saveToGallery).
@@ -36,6 +39,8 @@ dependencies:
     path: ../packages/truly_device_transcriber
   share_plus: 13.3.1
   shared_preferences: ^2.5.5
+  # What Camera Magic left on the phone (from_camera_magic.dart).
+  path_provider: ^2.1.6
 
 dev_dependencies:
   flutter_test:
